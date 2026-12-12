@@ -15,6 +15,19 @@ def create_resume():
         section.left_margin = Inches(0.5)
         section.right_margin = Inches(0.5)
         
+    # Pin the Heading 1 style and document defaults to Arial for every script: the default template's
+    # theme maps East Asian text to MS Gothic, which ATS checkers flag as a non-standard font.
+    for el in (doc.styles['Heading 1'].element, doc.styles['Normal'].element):
+        rf = el.get_or_add_rPr().get_or_add_rFonts()
+        for attr in ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs"):
+            rf.set(qn(attr), "Arial")
+        for attr in ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:cstheme"):
+            rf.attrib.pop(qn(attr), None)
+    for rf in doc.styles.element.iter(qn('w:rFonts')):
+        for attr in ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:cstheme"):
+            rf.attrib.pop(qn(attr), None)
+        rf.set(qn("w:eastAsia"), "Arial")
+
     # Helper to add a clean, horizontal bottom border to paragraphs (for section headings)
     def add_bottom_border(paragraph, color_hex="1F4E79", size=12):
         pPr = paragraph._element.get_or_add_pPr()
@@ -29,12 +42,20 @@ def create_resume():
 
     # Helper to add section headers
     def add_section_header(title):
-        p = doc.add_paragraph()
+        # Real Word "Heading 1" style so ATS parsers that read DOCX structure find each section.
+        p = doc.add_paragraph(style='Heading 1')
         p.paragraph_format.space_before = Pt(12)
         p.paragraph_format.space_after = Pt(4)
         p.paragraph_format.keep_with_next = True
         
         r = p.add_run(title)
+        r.italic = False
+        # Heading 1 inherits theme fonts (incl. an East Asian one); pin every script to Arial.
+        rFonts = r._element.get_or_add_rPr().get_or_add_rFonts()
+        for attr in ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs"):
+            rFonts.set(qn(attr), "Arial")
+        for attr in ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:cstheme"):
+            rFonts.attrib.pop(qn(attr), None)
         r.font.name = 'Arial'
         r.font.size = Pt(12)
         r.font.color.rgb = RGBColor(0x1F, 0x4E, 0x79) # Primary Navy
@@ -164,9 +185,9 @@ def create_resume():
     add_section_header("CORE SKILLS")
     skills = [
         ("Languages: ", "Java (Core, Concurrency, Multithreading), Python, C++, Node.js, SQL"),
-        ("Backend Frameworks: ", "Spring Boot, Spring Cloud, Spring Security, Spring WebFlux (Reactive Stack)"),
+        ("Backend Frameworks: ", "Spring Boot, Spring Cloud (Microservices), Spring Security, Spring WebFlux (Reactive Stack)"),
         ("Distributed Systems & Storage: ", "Apache Kafka, Redis (Cache-Aside, Distributed Locks), MongoDB, MySQL, Elasticsearch, Azure Service Bus"),
-        ("Systems Architecture: ", "Distributed Transactions (Saga Orchestration, ACID), Consistency Models (Eventual/Strong Consistency), High Availability, Idempotency Engineering, Fault Isolation (Resilience4j Circuit Breakers, Bulkheads, Rate Limiters), Observability (OpenTelemetry, Prometheus, ELK Stack, Zipkin, JProfiler)"),
+        ("Systems Architecture: ", "Distributed Transactions (Saga Orchestration, ACID), Consistency Models (Eventual/Strong Consistency), High Availability, Low Latency Systems, Idempotency Engineering, Fault Isolation (Resilience4j Circuit Breakers, Bulkheads, Rate Limiters), Observability (OpenTelemetry, Prometheus, ELK Stack, Zipkin, JProfiler)"),
         ("AI & Next-Gen Systems: ", "Multi-Agent Systems, LangGraph (Orchestration & State Management), Retrieval-Augmented Generation (RAG) Pipelines, Knowledge Graphs, Semantic Vector Search, Claude / OpenAI LLM Integration"),
         ("Cloud & DevOps: ", "AWS, Azure, Docker, Kubernetes, Terraform, Jenkins, CI/CD, Liquibase Schema Migration")
     ]
@@ -216,7 +237,7 @@ def create_resume():
                      "Implemented a distributed data-aggregation and log-analysis engine to index multi-system database and legacy mainframe ledger streams (processing high-volume events). Integrated a RAG pipeline and Knowledge Graphs into a multi-agent diagnostic framework. Automated break detection and root-cause analysis, compressing cross-border trade desk investigations from weeks to <5 minutes.")
     
     add_bullet_point("Global Market Scoping Engine: ", 
-                     "Led the migration of Morgan Stanley’s legacy trade-scoping rules system to a market-driven rules. Reduced overall rule-base complexity by 85%, improving the system's reliability and reducing transactional settlement risk.")
+                     "Led the migration of Morgan Stanley’s legacy trade-scoping rules system to a market-driven rules engine. Reduced overall rule-base complexity by 85%, improving the system's reliability and reducing transactional settlement risk.")
     
     add_bullet_point("High-Availability Settlement Pipelines: ", 
                      "Owned the settlements adapter and Azure Bridge components, and contributed to the settlements core and Trade Capture Interface, of the global trade settlement infrastructure across markets including CREST and DTC, safely processing 1.5M+ transactions daily. Delivered business functions including trapped internalisation and prime brokerage segregation (regulatory movement of assets to segregated client accounts in DTC markets). Implemented saga coordination and idempotent ingestion filters.")
@@ -249,7 +270,7 @@ def create_resume():
         (" | Hyderabad, India", False, False)
     ]
     add_header_with_tabs(hr_left, "January 2019 – March 2022")
-    add_role_paragraph("Technical Consultant (Growth Path: Intern to TC)")
+    add_role_paragraph("Technical Consultant")
     
     add_bullet_point("Configurable Rule-Engine Framework: ", 
                      "Built a configurable rule-engine framework to parse and match incoming accounts receivable data. Elevated straight-through payment reconciliation automation from 20% to 80% for enterprise clients, reducing manual accounts-receivable aging cycles by 70%.")
@@ -259,35 +280,23 @@ def create_resume():
     
 
     
-    add_bullet_point("Technical Leadership: ", 
+    add_bullet_point("Mentoring & Technical Leadership: ", 
                      "Mentored a cross-functional team of 10+ junior software engineers, standardizing code quality metrics, CI/CD automated test suites (JUnit/Mockito), and robust system design best practices.")
 
     # ==================== KEY PROJECTS ====================
     add_section_header("KEY PROJECTS")
     
     p1_left = [
-        ("BoardroomIQ AI", True, False),
-        (" | Solo-Built AI Strategy Platform", False, False)
+        ("BoardroomIQ", True, False),
+        (" | Solo-Built AI Coach for Consulting Case Interviews", False, False)
     ]
     add_header_with_tabs(p1_left, "Live Demo: boardroomiq-ai.com")
-    add_bullet_point("System Overview: ", 
-                     "A high-performance strategy simulation platform featuring autonomous multi-agent boardrooms.")
-    add_bullet_point("Distributed & AI Architecture: ", 
-                     "Engineered using a hierarchical agent architecture (orchestrated via LangGraph and powered by Claude LLM API) where individual personas (CFO, Bear, Bull, Activist) debate corporate actions using deep Retrieval-Augmented Generation (RAG) context.")
+    add_bullet_point("Product: ", 
+                     "A live AI coach for consulting case interviews: 100 cases, 40 lessons, and a Boardroom Arena where four AI personas (CFO, Bear, Bull, Activist) challenge the user's thesis round by round.")
+    add_bullet_point("AI Architecture: ", 
+                     "Streams each persona's turn from the Claude API in sequence, with every persona reading the earlier replies; persona system prompts use prompt caching to cut cost and latency.")
     add_bullet_point("Systems Engineering: ", 
-                     "Leveraged Redis for distributed state management and session caching, ensuring low-latency agent turn-taking and context window compression. Designed an asynchronous job queue using Node.js to manage concurrency spikes during heavy simulated debates. Built dynamic evaluation nodes that calculate, track, and score user strategy performance across 8 dimensions in real-time.")
-
-    p2_left = [
-        ("Treasury Infrastructure Platform", True, False),
-        (" | Open-Source Distributed Financial Infrastructure", False, False)
-    ]
-    add_header_with_tabs(p2_left, "Source: github.com/techwizAJ/TreasuryApplication")
-    add_bullet_point("System Overview: ", 
-                     "A high-throughput, enterprise-grade financial ledger and cash-visibility engine.")
-    add_bullet_point("Architecture: ", 
-                     "Engineered with Spring Boot and MySQL to handle distributed transactional integrity across multi-region accounting ledgers.")
-    add_bullet_point("Systems Engineering: ", 
-                     "Implemented strict transactional auditing, double-entry bookkeeping constraints, Saga orchestration to handle payment settlements, and idempotent API endpoints to guarantee zero double-spend or duplicate billing events under network failures.")
+                     "Next.js and TypeScript with 55 API routes on Supabase (Postgres, auth). Per-user LLM spend metering with a hard budget per billing cycle (HTTP 402) and per-plan daily rate limits (429); payments via Razorpay and Lemon Squeezy; 22 Playwright end-to-end test suites.")
 
     # ==================== EDUCATION ====================
     add_section_header("EDUCATION")
@@ -323,23 +332,8 @@ def create_resume():
         ("Bachelor of Technology in Computer Science and Engineering", False, True),
         (" (2019)", False, False)
     ]
-    add_education_item(srm_left, "Performance: 85.09% (Distinction)")
+    add_education_item(srm_left, "85.09% (Distinction)")
     
-    chaitanya_left = [
-        ("Sri Chaitanya Junior College, Hyderabad", True, False),
-        (" — ", False, False),
-        ("Higher Secondary Certificate (12th Grade)", False, True),
-        (" (2015)", False, False)
-    ]
-    add_education_item(chaitanya_left, "Performance: 90.3%")
-    
-    slate_left = [
-        ("Slate The School, Hyderabad", True, False),
-        (" — ", False, False),
-        ("Secondary School Certificate (10th Grade)", False, True),
-        (" (2013)", False, False)
-    ]
-    add_education_item(slate_left, "Performance: 9.3 GPA")
 
     # Ensure output directory exists and save document
     output_path = "/home/arihantk/AI/arihant-portfolio/210809CS5486362.docx"
