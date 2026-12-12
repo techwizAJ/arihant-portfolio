@@ -43,8 +43,8 @@
 
 #### **BoardroomIQ | Solo project**
 * AI coach for consulting case interviews: 100 cases, 40 lessons, and a Boardroom Arena where four AI personas (CFO, Bear, Bull, Activist) push back on the user's thesis round by round.
-* The Arena is a LangGraph state graph: a retrieval step, then the CFO, Bear, Bull and Activist in turn, each streamed from the Claude API and each reading the replies before it. Retrieval (RAG) is BM25 over the 40 lessons in the student's language, so the personas argue from material the student has studied.
-* Next.js and TypeScript, 55 API routes on Supabase (Postgres, auth). Each user's LLM spend is metered against a hard budget per billing cycle (HTTP 402), with daily rate limits per plan (429). Payments through Razorpay and Lemon Squeezy; 22 Playwright end-to-end suites.
+* The Arena is a LangGraph state graph: a retrieval step, then the CFO, Bear, Bull and Activist in turn, each streamed from the Claude API and each reading the replies before it. RAG over the lessons grounds each challenge in material the student has studied.
+* Stack: Next.js, TypeScript, Supabase (Postgres, auth), Claude API, Razorpay and Lemon Squeezy payments, Playwright end-to-end tests.
 * *Link:* Live Demo available at [boardroomiq-ai.com](https://boardroomiq-ai.com)
 
 ---

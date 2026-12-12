@@ -294,9 +294,9 @@ def create_resume():
     add_bullet_point("", 
                      "AI coach for consulting case interviews: 100 cases, 40 lessons, and a Boardroom Arena where four AI personas (CFO, Bear, Bull, Activist) push back on the user's thesis round by round.")
     add_bullet_point("", 
-                     "The Arena is a LangGraph state graph: a retrieval step, then the CFO, Bear, Bull and Activist in turn, each streamed from the Claude API and each reading the replies before it. Retrieval (RAG) is BM25 over the 40 lessons in the student's language, so the personas argue from material the student has studied.")
+                     "The Arena is a LangGraph state graph: a retrieval step, then the CFO, Bear, Bull and Activist in turn, each streamed from the Claude API and each reading the replies before it. RAG over the lessons grounds each challenge in material the student has studied.")
     add_bullet_point("", 
-                     "Next.js and TypeScript, 55 API routes on Supabase (Postgres, auth). Each user's LLM spend is metered against a hard budget per billing cycle (HTTP 402), with daily rate limits per plan (429). Payments through Razorpay and Lemon Squeezy; 22 Playwright end-to-end suites.")
+                     "Stack: Next.js, TypeScript, Supabase (Postgres, auth), Claude API, Razorpay and Lemon Squeezy payments, Playwright end-to-end tests.")
 
     # ==================== EDUCATION ====================
     add_section_header("EDUCATION")
