@@ -230,6 +230,9 @@ def create_resume():
     add_bullet_point("Agentic Flow Accelerator Platform: ", 
                      "Owned the development of a meta-orchestration platform utilizing autonomous multi-agent workflows to automate market onboarding (legal entities, depositories, agent accounts). Built event-driven compilation engines that dynamically generate schema migrations (Liquibase) and pull requests, compressing the onboarding pipeline from 3 weeks to ~10 minutes with zero schema drift.")
     
+    add_bullet_point("Exception Manager Scalability: ", 
+                     "Re-engineered an insert-heavy exception-management service that hit 100% CPU and crashed at ~1,000 calls. Replaced the clustered-index write path with a lightweight view, tuned Azure Service Bus session consumers to eliminate session timeouts, and moved to batched ingestion committed in a single transaction, scaling the service to 300,000 calls in under 5 minutes.")
+    
     add_bullet_point("Agentic Reconciliation Intelligence System: ", 
                      "Implemented a distributed data-aggregation and log-analysis engine to index multi-system database and legacy mainframe ledger streams (processing high-volume events). Integrated a RAG pipeline and Knowledge Graphs into a multi-agent diagnostic framework. Automated break detection and root-cause analysis, compressing cross-border trade desk investigations from weeks to <5 minutes.")
     
@@ -237,7 +240,7 @@ def create_resume():
                      "Led the migration of Morgan Stanley’s legacy trade-scoping rules system to a market-driven rules. Reduced overall rule-base complexity by 85%, improving the system's reliability and reducing transactional settlement risk.")
     
     add_bullet_point("High-Availability Settlement Pipelines: ", 
-                     "Owned the settlements core, settlements adapter and Trade Capture Interface for the global trade settlement infrastructure, safely processing 1.5M+ transactions daily. Implemented saga coordinator, distributed transactional consensus, and idempotent ingestion filters.")
+                     "Owned the settlements core, settlements adapter, Trade Capture Interface and Azure Bridge components of the global trade settlement infrastructure across markets including CREST and DTC, safely processing 1.5M+ transactions daily. Delivered business functions including trapped internalisation and prime brokerage segregation (regulatory movement of assets to segregated client accounts in DTC markets). Implemented saga coordinator, distributed transactional consensus, and idempotent ingestion filters.")
 
     # 2. TATA CONSULTANCY SERVICES (TCS)
     tcs_left = [
