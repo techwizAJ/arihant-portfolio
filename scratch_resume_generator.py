@@ -134,7 +134,7 @@ def create_resume():
     
     contacts = [
         ("Email: ", "arihantjainn04@gmail.com"),
-        ("Phone: ", "+91 8939258516"),
+        ("Phone: ", "+91 7010459332"),
         ("LinkedIn: ", "linkedin.com/in/arihant-jain-ai"),
         ("GitHub: ", "github.com/techwizAJ"),
         ("Portfolio: ", "arihantjain.dev")
