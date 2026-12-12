@@ -160,34 +160,13 @@ def create_resume():
             r_sep.font.size = Pt(9.5)
             r_sep.font.color.rgb = RGBColor(0x59, 0x59, 0x59)
 
-    # ==================== PROFILE SUMMARY ====================
-    add_section_header("PROFILE SUMMARY")
-    p_summary = doc.add_paragraph()
-    p_summary.paragraph_format.space_before = Pt(0)
-    p_summary.paragraph_format.space_after = Pt(6)
-    p_summary.paragraph_format.line_spacing = 1.1
-    
-    summary_text = (
-        "Senior Software Engineer with 7+ years of hands-on experience "
-        "developing and scaling distributed ledger, transactional, and AI platforms. "
-        "Experienced in optimizing p99 latency in high throughput environments, resolving distributed "
-        "state challenges, and integrating multi-agent workflows. Proven track "
-        "record of supporting zero-downtime microservice migrations, contributing to resilient high volume transactional workflows, "
-        "and cutting operational latency. Strong background in Java/Spring ecosystem, Kafka event-driven backbones, caching topologies, "
-        "and robust system-level consistency models."
-    )
-    r_sum = p_summary.add_run(summary_text)
-    r_sum.font.name = 'Arial'
-    r_sum.font.size = Pt(9.5)
-    r_sum.font.color.rgb = RGBColor(0x33, 0x33, 0x33)
-
     # ==================== CORE SKILLS ====================
     add_section_header("CORE SKILLS")
     skills = [
         ("Languages: ", "Java (Core, Concurrency, Multithreading), Python, C++, Node.js, SQL"),
         ("Backend Frameworks: ", "Spring Boot, Spring Cloud, Spring Security, Spring WebFlux (Reactive Stack)"),
         ("Distributed Systems & Storage: ", "Apache Kafka, Redis (Cache-Aside, Distributed Locks), MongoDB, MySQL, Elasticsearch, Azure Service Bus"),
-        ("Systems Architecture: ", "Distributed Transactions (Saga Orchestration, Event Sourcing, ACID), Consistency Models (Eventual/Strong Consistency, Linearizability), High Availability, Idempotency Engineering, Fault Isolation (Resilience4j Circuit Breakers, Bulkheads, Rate Limiters), Observability (OpenTelemetry, Prometheus, ELK Stack, Zipkin, JProfiler)"),
+        ("Systems Architecture: ", "Distributed Transactions (Saga Orchestration, ACID), Consistency Models (Eventual/Strong Consistency), High Availability, Idempotency Engineering, Fault Isolation (Resilience4j Circuit Breakers, Bulkheads, Rate Limiters), Observability (OpenTelemetry, Prometheus, ELK Stack, Zipkin, JProfiler)"),
         ("AI & Next-Gen Systems: ", "Multi-Agent Systems, LangGraph (Orchestration & State Management), Retrieval-Augmented Generation (RAG) Pipelines, Knowledge Graphs, Semantic Vector Search, Claude / OpenAI LLM Integration"),
         ("Cloud & DevOps: ", "AWS, Azure, Docker, Kubernetes, Terraform, Jenkins, CI/CD, Liquibase Schema Migration")
     ]
@@ -271,9 +250,6 @@ def create_resume():
     ]
     add_header_with_tabs(hr_left, "January 2019 – March 2022")
     add_role_paragraph("Technical Consultant (Growth Path: Intern to TC)")
-    
-    add_bullet_point("Promotion Timeline: ", 
-                     "Promoted 4 times within a 3-year tenure, progressing from Software Development Intern to Technical Consultant: Technical Consultant (Oct 2021 – Mar 2022) \u2022 Associate Technical Consultant (Jul 2020 – Nov 2021) \u2022 Associate Software Engineer (May 2019 – Jun 2020) \u2022 Software Development Intern (Jan 2019 – Apr 2019).")
     
     add_bullet_point("Configurable Rule-Engine Framework: ", 
                      "Built a configurable rule-engine framework to parse and match incoming accounts receivable data. Elevated straight-through payment reconciliation automation from 20% to 80% for enterprise clients, reducing manual accounts-receivable aging cycles by 70%.")
