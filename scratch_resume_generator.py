@@ -294,7 +294,7 @@ def create_resume():
     add_bullet_point("Product: ", 
                      "A live AI coach for consulting case interviews: 100 cases, 40 lessons, and a Boardroom Arena where four AI personas (CFO, Bear, Bull, Activist) challenge the user's thesis round by round.")
     add_bullet_point("AI Architecture: ", 
-                     "Streams each persona's turn from the Claude API in sequence, with every persona reading the earlier replies; persona system prompts use prompt caching to cut cost and latency.")
+                     "Orchestrated the Arena as a LangGraph state graph (retrieve, then CFO, Bear, Bull, Activist), streaming each persona from the Claude API with every persona reading the earlier replies; RAG over 40 Learn lessons (BM25, in the student's language) grounds each challenge in what the student studied.")
     add_bullet_point("Systems Engineering: ", 
                      "Next.js and TypeScript with 55 API routes on Supabase (Postgres, auth). Per-user LLM spend metering with a hard budget per billing cycle (HTTP 402) and per-plan daily rate limits (429); payments via Razorpay and Lemon Squeezy; 22 Playwright end-to-end test suites.")
 
