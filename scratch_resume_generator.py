@@ -237,7 +237,7 @@ def create_resume():
                      "Led the migration of Morgan Stanley’s legacy trade-scoping rules system to a market-driven rules. Reduced overall rule-base complexity by 85%, improving the system's reliability and reducing transactional settlement risk.")
     
     add_bullet_point("High-Availability Settlement Pipelines: ", 
-                     "Owned the settlements core, settlements adapter and Trade Capture Interface for the Asia-Pacific trade settlement infrastructure, safely processing 1.5M+ transactions daily. Implemented saga coordinator, distributed transactional consensus, and idempotent ingestion filters.")
+                     "Owned the settlements core, settlements adapter and Trade Capture Interface for the global trade settlement infrastructure, safely processing 1.5M+ transactions daily. Implemented saga coordinator, distributed transactional consensus, and idempotent ingestion filters.")
 
     # 2. TATA CONSULTANCY SERVICES (TCS)
     tcs_left = [
