@@ -1,6 +1,6 @@
 # ARIHANT KUMAR JAIN
 **Email:** arihantjainn04@gmail.com | **Phone:** +91 8939258516  
-**LinkedIn:** [linkedin.com/in/arihant-jain-ai](https://linkedin.com/in/arihant-jain-ai) | **GitHub:** [github.com/techwizAJ](https://github.com/techwizAJ) | **Portfolio:** [arihant-tech.info](https://arihant-tech.info)  
+**LinkedIn:** [linkedin.com/in/arihant-jain-ai](https://linkedin.com/in/arihant-jain-ai) | **GitHub:** [github.com/techwizAJ](https://github.com/techwizAJ) | **Portfolio:** [arihantjain.dev](https://arihantjain.dev)  
 
 ---
 

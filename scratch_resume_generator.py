@@ -137,7 +137,7 @@ def create_resume():
         ("Phone: ", "+91 8939258516"),
         ("LinkedIn: ", "linkedin.com/in/arihant-jain-ai"),
         ("GitHub: ", "github.com/techwizAJ"),
-        ("Portfolio: ", "arihant-tech.info")
+        ("Portfolio: ", "arihantjain.dev")
     ]
     
     for i, (label, val) in enumerate(contacts):
