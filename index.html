@@ -174,10 +174,11 @@
             <h3 class="timeline__company">Wissen Technology <span class="timeline__client">· Morgan Stanley</span></h3>
             <p class="timeline__role">Senior Software Engineer</p>
             <ul class="timeline__bullets">
-              <li>Architected and built an <strong>Agentic Flow Accelerator Platform</strong> leveraging multi-agent orchestration, workflow automation, and context-aware decisions to automate end-to-end market onboarding (agent accounts, depositories, legal entities, trade scoping), dynamically generating PRs and Liquibase migration scripts and reducing onboarding time from <span class="metric">3 weeks → ~10 minutes</span> (<span class="metric">~99% efficiency gain</span>)</li>
-              <li>Developed an AI-powered <strong>Agentic Reconciliation Intelligence System</strong> utilizing multi-agent orchestration, cross-system context engineering, and retrieval-augmented analysis (aggregating logs, databases, and knowledge graphs of distributed repositories across mainframe & cloud), enabling automated break detection, root-cause analysis, and business insight generation, reducing trade reconciliation effort from <span class="metric">weeks → minutes</span></li>
-              <li>Designed and implemented a global market scoping platform to migrate from agent-account & legal-entity based rules to a market-driven architecture, significantly reducing rule explosion and simplifying onboarding across regions</li>
-              <li>Designed highly available settlement systems across global markets (including CREST and DTC) using distributed architecture, ensuring fault tolerance, data consistency, and scalability across various financial flows processing <span class="metric">millions of trades daily</span></li>
+              <li>Built the <strong>Agentic Flow Accelerator</strong>, a multi-agent platform that automates market onboarding (legal entities, depositories, agent accounts). Its event-driven generators write the Liquibase migrations and pull requests for each new market, which took onboarding from <span class="metric">3 weeks → ~10 minutes</span> with zero schema drift</li>
+              <li>Fixed an exception-management service that hit 100% CPU and crashed at about 1,000 calls: replaced the clustered-index write path with a lightweight view, tuned Azure Service Bus session consumers and batched inserts into one transaction. It now takes <span class="metric">300,000 calls in under 5 minutes</span></li>
+              <li>Created an <strong>Agentic Reconciliation Intelligence System</strong> for cross-border trade breaks: a distributed engine indexes database and mainframe ledger streams, and a multi-agent framework with RAG and a knowledge graph finds each break and its root cause. Investigations went from <span class="metric">weeks → under 5 minutes</span></li>
+              <li>Led the migration of legacy trade-scoping rules to a market-driven rules engine, cutting rule-base complexity by <span class="metric">85%</span></li>
+              <li>Owned the settlements adapter and Azure Bridge in the global trade settlement platform (CREST, DTC and other markets, <span class="metric">1.5M+ transactions a day</span>), with saga coordination and idempotent ingestion filters</li>
             </ul>
           </div>
 
@@ -188,10 +189,10 @@
             <h3 class="timeline__company">TCS <span class="timeline__client">· Ericsson</span></h3>
             <p class="timeline__role">Systems Engineer</p>
             <ul class="timeline__bullets">
-              <li>Redesigned degraded legacy microservices by implementing high-performance cache-aside and event-driven data ingestion, reducing p99 latency by 99% (from <span class="metric">12s → 40ms</span>) while maintaining strict transactional consistency across distributed databases (MongoDB + Kafka)</li>
-              <li>Designed high-throughput <strong>event-driven architecture</strong> using Kafka with partitioning and horizontal scaling to enable asynchronous processing</li>
-              <li>Developed <strong>non-blocking asynchronous APIs</strong> and led migration to highly available, fault-tolerant microservices</li>
-              <li>Implemented secure Azure AD authentication and system resilience patterns (circuit breaker, retry, bulkhead)</li>
+              <li>Moved a core telecom provisioning microservice off synchronous HTTP polling onto <strong>Kafka</strong> with a Redis cache-aside layer; p99 latency fell from <span class="metric">12s → 40ms</span>, with eventual consistency between MongoDB and the relational stores</li>
+              <li>Designed the Kafka event schema and partitioning (custom partitioners, consumer-group scaling, backpressure), carrying telemetry bursts of <span class="metric">100k+ RPS</span> without losing a message</li>
+              <li>Rewrote blocking APIs as reactive streams with <strong>Spring WebFlux</strong>, handling <span class="metric">5x</span> more concurrent connections at peak</li>
+              <li>Added Resilience4j circuit breakers, bulkheads and rate limiters, and secured the APIs with Spring Security and OIDC against Azure AD</li>
             </ul>
           </div>
 

@@ -8,8 +8,8 @@
 * **Languages:** Java (Core, Concurrency, Multithreading), Python, C++, Node.js, SQL
 * **Backend Frameworks:** Spring Boot, Spring Cloud (Microservices), Spring Security, Spring WebFlux (Reactive Stack)
 * **Distributed Systems & Storage:** Apache Kafka, Redis (Cache-Aside, Distributed Locks), MongoDB, MySQL, Elasticsearch, Azure Service Bus
-* **Systems Architecture:** Distributed Transactions (Saga Orchestration, ACID), Consistency Models (Eventual/Strong Consistency), High Availability, Low Latency Systems, Idempotency Engineering, Fault Isolation (Resilience4j Circuit Breakers, Bulkheads, Rate Limiters), Observability (OpenTelemetry, Prometheus, ELK Stack, Zipkin, JProfiler)
-* **AI & Next-Gen Systems:** Multi-Agent Systems, LangGraph (Orchestration & State Management), Retrieval-Augmented Generation (RAG) Pipelines, Knowledge Graphs, Semantic Vector Search, Claude / OpenAI LLM Integration
+* **Systems Architecture:** Distributed Transactions (Saga Orchestration, ACID), Consistency Models (Eventual/Strong Consistency), High Availability, Scalability, Low Latency Systems, Idempotency, Fault Isolation (Resilience4j Circuit Breakers, Bulkheads, Rate Limiters), Observability (OpenTelemetry, Prometheus, ELK Stack, Zipkin, JProfiler)
+* **AI Systems:** Multi-Agent Systems, LangGraph (Orchestration & State Management), Retrieval-Augmented Generation (RAG) Pipelines, Knowledge Graphs, Semantic Vector Search, Claude / OpenAI LLM Integration
 * **Cloud & DevOps:** AWS, Azure, Docker, Kubernetes, Terraform, Jenkins, CI/CD, Liquibase Schema Migration
 
 ---
@@ -18,33 +18,33 @@
 
 #### **WISSEN TECHNOLOGY | Client: MORGAN STANLEY** | Bengaluru, India
 *Senior Software Engineer* | *June 2025 – Present*
-* **Agentic Flow Accelerator Platform:** Owned the development of a meta-orchestration platform utilizing autonomous multi-agent workflows to automate market onboarding (legal entities, depositories, agent accounts). Built event-driven compilation engines that dynamically generate schema migrations (Liquibase) and pull requests, compressing the onboarding pipeline from **3 weeks to ~10 minutes** with zero schema drift.
-* **Exception Manager Scalability:** Re-engineered an insert-heavy exception-management service that hit 100% CPU and crashed at ~1,000 calls. Replaced the clustered-index write path with a lightweight view, tuned Azure Service Bus session consumers to eliminate session timeouts, and moved to batched ingestion committed in a single transaction, scaling the service to **300,000 calls in under 5 minutes**.
-* **Agentic Reconciliation Intelligence System:** Implemented a distributed data-aggregation and log-analysis engine to index multi-system database and legacy mainframe ledger streams (processing high-volume events). Integrated a RAG pipeline and Knowledge Graphs into a multi-agent diagnostic framework. Automated break detection and root-cause analysis, compressing cross-border trade desk investigations from **weeks to <5 minutes**.
-* **Global Market Scoping Engine:** Led the migration of Morgan Stanley’s legacy trade-scoping rules system to a market-driven rules engine. Reduced overall rule-base complexity by **85%**, improving the system's reliability and reducing transactional settlement risk.
-* **High-Availability Settlement Pipelines:** Owned the settlements adapter and Azure Bridge components, and contributed to the settlements core and Trade Capture Interface, of the global trade settlement infrastructure across markets including CREST and DTC, safely processing **1.5M+ transactions daily**. Delivered business functions including trapped internalisation and prime brokerage segregation (regulatory movement of assets to segregated client accounts in DTC markets). Implemented saga coordination and idempotent ingestion filters.
+* Built the Agentic Flow Accelerator, a multi-agent platform that automates market onboarding (legal entities, depositories, agent accounts). Its event-driven generators write the Liquibase schema migrations and pull requests for each new market, which took onboarding from 3 weeks to about 10 minutes with zero schema drift.
+* Fixed the scalability of an insert-heavy exception-management service that hit 100% CPU and crashed at about 1,000 calls. Replaced the clustered-index write path with a lightweight view, tuned Azure Service Bus session consumers to end session timeouts, and batched inserts into one transaction. It now takes 300,000 calls in under 5 minutes.
+* Created a diagnostics system for cross-border trade breaks. A distributed engine indexes database and legacy mainframe ledger streams, and a multi-agent framework with a RAG pipeline and a knowledge graph finds each break and its root cause. Investigations that took the desk weeks now take under 5 minutes.
+* Led the migration of Morgan Stanley's legacy trade-scoping rules to a market-driven rules engine. The rule base is 85% less complex, which made scoping more reliable and lowered settlement risk.
+* Owned the settlements adapter and Azure Bridge in the global trade settlement platform (CREST, DTC and other markets, 1.5M+ transactions a day) and worked on the settlements core and Trade Capture Interface. Delivered trapped internalisation and prime brokerage segregation (the regulatory move of client assets into segregated accounts in DTC markets). Added saga coordination and idempotent ingestion filters.
 
 #### **TATA CONSULTANCY SERVICES (TCS) | Client: ERICSSON** | Chennai, India
 *Systems Engineer* | *April 2022 – June 2025*
-* **Core Microservice Refactoring & Latency Optimization:** Led migration of a core telecommunications provisioning microservice to an event-driven architecture. Replaced synchronous HTTP polling with a high-throughput data ingestion pipeline using **Apache Kafka** and a distributed **Redis cache-aside topology**. Slashed **p99 latency from 12 seconds to 40 milliseconds** while enforcing eventual consistency models between MongoDB and relational data stores.
-* **High-Throughput Messaging & Scaling:** Designed Kafka event schema and deployed a partitioned messaging backbone using Kafka, configured with custom partitioners, consumer group scaling, and backpressure handling. Supported throughput scaling of **100k+ RPS** during peak telemetry traffic bursts without message loss.
-* **Asynchronous Execution & Concurrency:** Migrated legacy synchronous APIs into non-blocking, reactive asynchronous streams (using Spring WebFlux/CompletableFuture), improving concurrent connection handling by **5x** under peak telecommunication workloads.
-* **Fault Isolation & Resilience:** Implemented system resilience patterns utilizing Resilience4j (Circuit Breakers, Bulkheads, and Rate Limiters) to prevent cascading failures across downstream provisioning networks. Integrated Azure Active Directory (AD) with OIDC/OAuth 2.0 and Spring Security to enforce enterprise-grade API security.
+* Moved a core telecom provisioning microservice off synchronous HTTP polling onto an event-driven design with Apache Kafka and a Redis cache-aside layer. p99 latency fell from 12 seconds to 40 ms, with eventual consistency kept between MongoDB and the relational stores.
+* Designed the Kafka event schema and partitioning (custom partitioners, consumer-group scaling, backpressure handling). It carried telemetry bursts of 100k+ RPS without losing a message.
+* Rewrote blocking legacy APIs as reactive streams with Spring WebFlux and CompletableFuture, so the service handled 5x more concurrent connections at peak load.
+* Added Resilience4j circuit breakers, bulkheads and rate limiters so one failing downstream provisioning system could not cascade into the rest. Secured the APIs with Spring Security and OIDC/OAuth 2.0 against Azure Active Directory.
 
 #### **HIGHRADIUS TECHNOLOGIES** | Hyderabad, India
 *Technical Consultant* | *January 2019 – March 2022*
-* **Configurable Rule-Engine Framework:** Built a configurable rule-engine framework to parse and match incoming accounts receivable data. Elevated straight-through payment reconciliation automation from **20% to 80%** for enterprise clients, reducing manual accounts-receivable aging cycles by **70%**.
-* **Financial File Ingestion Pipeline:** Implemented a high-volume financial parsing and ingestion pipeline supporting standard global banking formats (**BAI2 and MT940**). Developed streaming parsers that processed **500MB+ banking statement files** with transactional isolation and duplicate detection.
-* **Mentoring & Technical Leadership:** Mentored a cross-functional team of **10+ junior software engineers**, standardizing code quality metrics, CI/CD automated test suites (JUnit/Mockito), and robust system design best practices.
+* Built a configurable rule engine that parses and matches incoming accounts-receivable data. Straight-through payment reconciliation rose from 20% to 80% for enterprise clients, and manual AR aging cycles dropped 70%.
+* Wrote the bank-statement ingestion pipeline: streaming parsers for BAI2 and MT940 that handled 500MB+ files, with transactional isolation and duplicate detection.
+* Mentored 10+ junior engineers and set the team's code quality metrics, JUnit/Mockito test suites in CI/CD, and system design guidelines.
 
 ---
 
 ### **KEY PROJECTS**
 
-#### **BoardroomIQ | Solo-Built AI Coach for Consulting Case Interviews**
-* *Product:* A live AI coach for consulting case interviews: 100 cases, 40 lessons, and a Boardroom Arena where four AI personas (CFO, Bear, Bull, Activist) challenge the user's thesis round by round.
-* *AI Architecture:* Orchestrated the Arena as a LangGraph state graph (retrieve, then CFO, Bear, Bull, Activist), streaming each persona from the Claude API with every persona reading the earlier replies; RAG over 40 Learn lessons (BM25, in the student's language) grounds each challenge in what the student studied.
-* *Systems Engineering:* Next.js and TypeScript with 55 API routes on Supabase (Postgres, auth). Per-user LLM spend metering with a hard budget per billing cycle (HTTP 402) and per-plan daily rate limits (429); payments via Razorpay and Lemon Squeezy; 22 Playwright end-to-end test suites.
+#### **BoardroomIQ | Solo project**
+* AI coach for consulting case interviews: 100 cases, 40 lessons, and a Boardroom Arena where four AI personas (CFO, Bear, Bull, Activist) push back on the user's thesis round by round.
+* The Arena is a LangGraph state graph: a retrieval step, then the CFO, Bear, Bull and Activist in turn, each streamed from the Claude API and each reading the replies before it. Retrieval (RAG) is BM25 over the 40 lessons in the student's language, so the personas argue from material the student has studied.
+* Next.js and TypeScript, 55 API routes on Supabase (Postgres, auth). Each user's LLM spend is metered against a hard budget per billing cycle (HTTP 402), with daily rate limits per plan (429). Payments through Razorpay and Lemon Squeezy; 22 Playwright end-to-end suites.
 * *Link:* Live Demo available at [boardroomiq-ai.com](https://boardroomiq-ai.com)
 
 ---
